@@ -1,17 +1,23 @@
-mini-host setup
+actions-host
 
-1. VPS-এ Docker + Node 18+ + git ইনস্টল করো।
-2. GitHub > Settings > Developer settings > Personal access tokens
-(classic) > repo permission দিয়ে টোকেন বানাও।
-3. cp .env.example .env  (SESSION_SECRET বদলাও)
-4. npm install
-5. node --env-file=.env server.js   (সবসময় চালু রাখতে pm2 ব্যবহার করো)
-6. Caddy/Nginx দিয়ে HTTPS দাও (টোকেন ও লগইনের জন্য জরুরি)।
-7. ব্রাউজারে সাইট খুলে টোকেন দিয়ে Connect করো, রিপোর পাশে Run চাপো।
+GitHub Actions-এ চলা বট হোস্টিং সাইট। Actions সাইট চালায়, cloudflared tunnel পাবলিক লিংক দেয়,
+আর লিংকটা GitHub Pages-এর স্থায়ী ঠিকানায় redirect হিসেবে প্রকাশ হয়।
 
-রিপোর নিয়ম
+সেটআপ
 
-• Dockerfile থাকলে সেটা দিয়ে build হবে।
-• না থাকলে Node.js ধরে npm install আর npm start চলবে।
-• বটকে process.env.PORT পোর্টে শুনতে হবে।
-• টোকেন/সিক্রেট রিপোতে না রেখে সাইটের Env পেজে দাও।
+1. এই ফোল্ডারের সব ফাইল একটা নতুন GitHub রিপোতে push করো (public রাখলে Actions মিনিট আনলিমিটেড)।
+2. রিপো > Settings > Secrets and variables > Actions > নতুন secret:
+   ◦ SECRET            : লম্বা random লেখা (cookie সই করতে)
+   ◦ ENCRYPTION_KEY    : আলাদা লম্বা random লেখা (state এনক্রিপ্ট করতে), কখনো বদলাবে না
+   ◦ ALLOWED_USERS     : (প্রস্তাবিত) অনুমতি পাওয়া GitHub username, কমা দিয়ে। যেমন: user1,user2
+3. রিপো > Settings > Actions > General > Workflow permissions = Read and write
+4. Actions ট্যাব > Host > Run workflow
+5. প্রথম রান শেষে gh-pages branch তৈরি হবে। Settings > Pages > Source: gh-pages / root
+6. সাইটের স্থায়ী ঠিকানা: https://.github.io//
+
+ইউজারের জন্য
+
+• সাইটে খুলে GitHub token (repo permission) দিয়ে Connect
+• বটের রিপো বেছে Run / Stop / Restart
+• SECRET জাতীয় জিনিস রিপোতে না রেখে Env পেজে দাও
+• রিপোতে npm start দিয়ে বট চালু হতে হবে
