@@ -4,72 +4,92 @@
 <style>
 :root{--bg:#0b0820;--card:#141033;--bd:#2a2360;--tx:#eae8ff;--mu:#9a96c9;--pr:#8b3dff;--ok:#22c55e;--no:#ef4444;--bl:#2563eb}
 :root[data-t=light]{--bg:#f3f2ff;--card:#fff;--bd:#d9d5ff;--tx:#1a1740;--mu:#6b67a0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,sans-serif;padding:14px;max-width:900px;margin:auto}
+*{box-sizing:border-box}body{background:var(--tx0,var(--bg));color:var(--tx);font:15px system-ui,sans-serif;padding:14px;max-width:900px;margin:auto}
+html{background:var(--bg)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
 h1{font-size:20px;margin:0}h1 b{color:var(--pr)}
 .row{display:flex;gap:8px;align-items:center}
-.pill,button{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.pill,button,select{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
 @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px}
-.card small{color:var(--mu)}.card .n{font-size:28px;font-weight:700}
-.bot{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.av{width:78px;height:78px;border-radius:50%;border:4px solid var(--no);display:grid;place-items:center;font-size:36px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.stats .card{margin:0}.card small{color:var(--mu)}.n{font-size:28px;font-weight:700}
+.bot{display:flex;gap:14px;align-items:center}
+.av{width:78px;height:78px;border-radius:50%;border:4px solid var(--no);display:grid;place-items:center;font-size:36px;flex:none}
 .av.on{border-color:var(--ok)}
-.acts{display:flex;gap:8px;margin-top:12px}.acts button{flex:1;font-weight:700;color:#fff;border:0;padding:12px}
-.g{background:var(--ok)}.r{background:var(--no)}.b{background:var(--bl)}
+.acts{display:flex;gap:8px;margin-top:12px}.acts button{flex:1;font-weight:700;color:#fff;border:0;padding:13px}
+.g{background:var(--ok)}.r{background:var(--no)}.b{background:var(--bl)}.p{background:var(--pr);color:#fff;border:0;font-weight:700}
 .on-t{color:var(--ok)}.off-t{color:var(--no)}
 pre{background:#05030f;color:#b6ffb6;border-radius:12px;padding:12px;min-height:110px;max-height:240px;overflow:auto;font-size:13px;margin:10px 0 0;white-space:pre-wrap}
-dialog{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;width:min(420px,92vw)}
-input{width:100%;margin:4px 0 10px;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+input,select{width:100%;margin:6px 0 10px}input{padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
 .nt{margin:0 0 10px;padding:10px;border-radius:12px;background:var(--pr);color:#fff;display:none}
+.hid{display:none}a{color:var(--pr)}.u{width:36px;height:36px;border-radius:50%}
 </style></head><body>
 <div class="top"><h1>☁️ <b>MILON</b> HOSTING</h1>
-<div class="row"><button class="pill" id="bell">🔔 <span id="nc">0</span></button><button class="pill" id="th">🌙</button><button class="pill" id="st">⚙️</button></div></div>
+<div class="row"><button class="pill" id="th">🌙</button><button class="pill hid" id="lo" onclick="logout()">Logout</button></div></div>
 <div class="nt" id="nt"></div>
+
+<div id="c" class="card hid"><h2 style="margin-top:0">GitHub কানেক্ট করো</h2>
+<p style="color:var(--mu)">১) নিচের বাটনে চাপো, GitHub-এ গিয়ে <b>Generate token</b> চাপো।<br>২) token কপি করে এখানে বসাও।</p>
+<a href="https://github.com/settings/tokens/new?scopes=repo,workflow&description=Milon+Hosting" target="_blank"><button class="p" style="width:100%">🔑 Token বানাও</button></a>
+<input id="tk" type="password" placeholder="ghp_... token বসাও" style="margin-top:12px">
+<button class="g" style="width:100%;color:#fff;border:0;font-weight:700" onclick="connect()">🔗 Connect GitHub</button>
+<p id="er" class="off-t"></p></div>
+
+<div id="d" class="hid">
+<div class="card row"><img id="ai" class="u" alt=""><div><b id="un"></b><small style="display:block;color:var(--mu)">GitHub Connected ✓</small></div></div>
+<div class="card"><label>📁 Repo সিলেক্ট করো</label><select id="rs" onchange="S.repo=this.value;sv();tick()"></select></div>
 <div class="stats">
-<div class="card"><small>GitHub</small><div class="n" id="s1">—</div></div>
-<div class="card"><small>Total Bots</small><div class="n">1</div></div>
+<div class="card"><small>GitHub</small><div class="n">✓</div></div>
+<div class="card"><small>Repos</small><div class="n" id="s2">0</div></div>
 <div class="card"><small>Running</small><div class="n" id="s3">0</div></div>
 <div class="card"><small>Total Runs</small><div class="n" id="s4">0</div></div></div>
 <div class="card"><div class="bot"><div class="av" id="av">🤖</div>
-<div><h2 style="margin:0" id="bn">Milon Bot</h2><div id="rp" style="color:var(--mu)">Settings-এ repo দাও</div>
+<div><h2 style="margin:0">Milon Bot</h2><div id="rp" style="color:var(--mu)"></div>
 <div>Status: <b id="sx" class="off-t">Stopped</b></div><div>Uptime: <span id="up">—</span></div></div></div>
-<div class="acts"><button class="g" onclick="act('start')">▶ START</button><button class="r" onclick="act('stop')">■ STOP</button><button class="b" onclick="act('restart')">⟳ RESTART</button></div>
-<pre id="lg">Logs এখানে দেখাবে...</pre></div>
-<dialog id="dg"><h3 style="margin-top:0">Settings</h3>
-<label>GitHub Username</label><input id="o"><label>Repo নাম</label><input id="r">
-<label>Workflow ফাইল</label><input id="w" value="bot.yml"><label>Branch</label><input id="f" value="main">
-<label>Bot নাম</label><input id="b" value="Milon Bot"><label>Token (repo + workflow permission)</label><input id="t" type="password">
-<div class="row"><button class="pill" onclick="save()">Save</button><button class="pill" onclick="dg.close()">Close</button></div></dialog>
+<div class="acts"><button class="g" onclick="act('start')">▶ RUN</button><button class="r" onclick="act('stop')">■ STOP</button><button class="b" onclick="act('restart')">⟳ RESTART</button></div>
+<pre id="lg">রান দিলে লগ এখানে দেখাবে...</pre></div></div>
+
 <script>
-const $=i=>document.getElementById(i);let C={};try{C=JSON.parse(localStorage.c||'{}')}catch(e){}
-const H=()=>({Authorization:'Bearer '+C.t,Accept:'application/vnd.github+json'});
-const U=p=>`https://api.github.com/repos/${C.o}/${C.r}/actions/${p}`;
-let run=null;
-["o","r","w","f","b","t"].forEach(k=>{if(C[k])$(k).value=C[k]});
-function save(){["o","r","w","f","b","t"].forEach(k=>C[k]=$(k).value.trim());try{localStorage.c=JSON.stringify(C)}catch(e){}dg.close();tick()}
-$("st").onclick=()=>dg.showModal();
-$("th").onclick=()=>{const l=document.documentElement.dataset.t!='light';document.documentElement.dataset.t=l?'light':'';$("th").textContent=l?'☀️':'🌙'};
-async function act(a){if(!C.t)return dg.showModal();
- if(a!='start'&&run&&run.status!='completed')await fetch(U(`runs/${run.id}/cancel`),{method:'POST',headers:H()});
- if(a!='stop'){if(a=='restart')await new Promise(r=>setTimeout(r,4000));
-  const x=await fetch(U(`workflows/${C.w}/dispatches`),{method:'POST',headers:H(),body:JSON.stringify({ref:C.f})});
-  if(!x.ok)$("lg").textContent='Start হয়নি: '+x.status+' (token/repo/workflow চেক করো)'}
- setTimeout(tick,3000)}
-function dur(ms){const m=Math.floor(ms/6e4);return Math.floor(m/60)+'h '+m%60+'m'}
-async function tick(){if(!C.t||!C.o)return;
- try{const d=await(await fetch(U(`workflows/${C.w}/runs?per_page=5`),{headers:H()})).json();
- run=(d.workflow_runs||[])[0];$("s1").textContent='✓';$("s4").textContent=d.total_count||0;
- $("bn").textContent=C.b||'Bot';$("rp").textContent=C.o+'/'+C.r;
- const on=run&&run.status!='completed';$("sx").textContent=on?'Running':'Stopped';$("sx").className=on?'on-t':'off-t';
- $("av").className='av'+(on?' on':'');$("s3").textContent=on?1:0;
- $("up").textContent=on?dur(Date.now()-new Date(run.run_started_at)):'—';
- if(run){const j=await(await fetch(U(`runs/${run.id}/jobs`),{headers:H()})).json();
-  $("lg").textContent=(j.jobs||[]).flatMap(x=>x.steps.map(s=>`[${(s.started_at||'').slice(11,19)}] ${s.conclusion||s.status}  ${s.name}`)).join('\n')||'No logs'}
- }catch(e){$("lg").textContent='Error: '+e.message}}
-fetch('notice.json').then(r=>r.json()).then(n=>{const a=[].concat(n.notices||n);$("nc").textContent=a.length;
- if(a.length){$("nt").style.display='block';$("nt").textContent=a[0].text||a[0]}}).catch(()=>{});
-tick();setInterval(tick,10000);
+const $=i=>document.getElementById(i),WF='milon-bot.yml',sleep=t=>new Promise(r=>setTimeout(r,t));
+const YML=['name: Milon Bot','on:','  workflow_dispatch:','  schedule:',"    - cron: '0 */5 * * *'",'concurrency:','  group: milon-bot','  cancel-in-progress: true','jobs:','  run:','    runs-on: ubuntu-latest','    timeout-minutes: 350','    steps:','      - uses: actions/checkout@v4','      - uses: actions/setup-python@v5','        with:',"          python-version: '3.11'",'      - uses: actions/setup-node@v4','        with:',"          node-version: '20'",'      - name: Run bot','        env:','          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}','        run: |','          [ -f requirements.txt ] && pip install -r requirements.txt','          [ -f package.json ] && npm install','          if [ -f main.py ]; then python main.py','          elif [ -f bot.py ]; then python bot.py','          elif [ -f index.js ]; then node index.js','          else npm start; fi',''].join('\n');
+let S={},run=null,busy=0;try{S=JSON.parse(localStorage.m||'{}')}catch(e){}
+const sv=()=>{try{localStorage.m=JSON.stringify(S)}catch(e){}};
+const gh=(p,o={})=>fetch('https://api.github.com'+p,{...o,headers:{Authorization:'Bearer '+S.t,Accept:'application/vnd.github+json'}});
+const A=p=>`/repos/${S.repo}/actions/${p}`,log=m=>$('lg').textContent=m;
+function show(x){$('c').classList.toggle('hid',x!='c');$('d').classList.toggle('hid',x!='d');$('lo').classList.toggle('hid',x!='d')}
+async function connect(){S.t=$('tk').value.trim();const r=await gh('/user');
+ if(!r.ok){$('er').textContent='Token ঠিক নেই, আবার চেষ্টা করো';return}
+ const u=await r.json();S.u=u.login;S.av=u.avatar_url;sv();init()}
+function logout(){S={};sv();show('c')}
+async function init(){if(!S.t)return show('c');show('d');$('un').textContent='@'+S.u;$('ai').src=S.av;
+ const r=await(await gh('/user/repos?per_page=100&sort=updated')).json();
+ if(!Array.isArray(r))return logout();
+ $('rs').innerHTML=r.map(x=>`<option value="${x.full_name}" data-b="${x.default_branch}">${x.full_name}</option>`).join('');
+ if(S.repo)$('rs').value=S.repo;S.repo=$('rs').value;$('s2').textContent=r.length;tick()}
+async function ensure(){const p=`/repos/${S.repo}/contents/.github/workflows/${WF}`;
+ if((await gh(p)).ok)return;log('⚙️ Workflow ফাইল বানাচ্ছি...');
+ const r=await gh(p,{method:'PUT',body:JSON.stringify({message:'Add Milon Hosting workflow',content:btoa(YML)})});
+ if(!r.ok)throw Error('Workflow বানানো যায়নি ('+r.status+'). Token-এ workflow permission আছে?')}
+async function disp(){const b=$('rs').selectedOptions[0].dataset.b;
+ for(let i=0;i<6;i++){const x=await gh(A(`workflows/${WF}/dispatches`),{method:'POST',body:JSON.stringify({ref:b})});if(x.ok)return;await sleep(3000)}
+ throw Error('Run হয়নি, আবার চাপো')}
+async function act(a){busy=1;try{
+ if(a!='start'&&run&&run.status!='completed'){log('⏹ বন্ধ করছি...');await gh(A(`runs/${run.id}/cancel`),{method:'POST'})}
+ if(a!='stop'){if(a=='restart')await sleep(4000);await ensure();log('🚀 চালু করছি...');await disp();log('✅ চালু হচ্ছে, কয়েক সেকেন্ড অপেক্ষা করো...')}
+ }catch(e){log('❌ '+e.message)}busy=0;setTimeout(tick,4000)}
+const dur=ms=>{const m=Math.floor(ms/6e4);return Math.floor(m/60)+'h '+m%60+'m'};
+async function tick(){if(!S.t||!S.repo||busy)return;
+ try{const d=await(await gh(A(`workflows/${WF}/runs?per_page=5`))).json();
+ run=(d.workflow_runs||[])[0];$('s4').textContent=d.total_count||0;$('rp').textContent=S.repo;
+ const on=run&&run.status!='completed';$('sx').textContent=on?'Running':'Stopped';$('sx').className=on?'on-t':'off-t';
+ $('av').className='av'+(on?' on':'');$('s3').textContent=on?1:0;
+ $('up').textContent=on?dur(Date.now()-new Date(run.run_started_at)):'—';
+ if(run){const j=await(await gh(A(`runs/${run.id}/jobs`))).json();
+  log((j.jobs||[]).flatMap(x=>x.steps.map(s=>`[${(s.started_at||'').slice(11,19)}] ${s.conclusion||s.status}  ${s.name}`)).join('\n')||'No logs')}
+ }catch(e){log('Error: '+e.message)}}
+$('th').onclick=()=>{const l=document.documentElement.dataset.t!='light';document.documentElement.dataset.t=l?'light':'';$('th').textContent=l?'☀️':'🌙'};
+fetch('notice.json').then(r=>r.json()).then(n=>{const a=[].concat(n.notices||n);if(a.length){$('nt').style.display='block';$('nt').textContent=a[0].text||a[0]}}).catch(()=>{});
+init();setInterval(tick,10000);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
