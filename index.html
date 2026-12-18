@@ -30,7 +30,7 @@ input,select{width:100%;margin:6px 0 10px}input{padding:10px;border-radius:10px;
 <div class="nt" id="nt"></div>
 
 <div id="c" class="card hid"><h2 style="margin-top:0">GitHub কানেক্ট করো</h2>
-<p style="color:var(--mu)">১) নিচের বাটনে চাপো, GitHub-এ গিয়ে <b>Generate token</b> চাপো।<br>২) token কপি করে এখানে বসাও।</p>
+<div id="gb"><button class="p" style="width:100%" onclick="gl()">🐙 Connect GitHub</button><p style="color:var(--mu);text-align:center">অথবা token দিয়ে:</p></div><p style="color:var(--mu)">১) নিচের বাটনে চাপো, GitHub-এ গিয়ে <b>Generate token</b> চাপো।<br>২) token কপি করে এখানে বসাও।</p>
 <a href="https://github.com/settings/tokens/new?scopes=repo,workflow&description=Milon+Hosting" target="_blank"><button class="p" style="width:100%">🔑 Token বানাও</button></a>
 <input id="tk" type="password" placeholder="ghp_... token বসাও" style="margin-top:12px">
 <button class="g" style="width:100%;color:#fff;border:0;font-weight:700" onclick="connect()">🔗 Connect GitHub</button>
@@ -51,6 +51,8 @@ input,select{width:100%;margin:6px 0 10px}input{padding:10px;border-radius:10px;
 <pre id="lg">রান দিলে লগ এখানে দেখাবে...</pre></div></div>
 
 <script>
+// Cloudflare Worker setup শেষে এখানে বসাও
+const GH={cid:"",worker:""};
 const $=i=>document.getElementById(i),WF='milon-bot.yml',sleep=t=>new Promise(r=>setTimeout(r,t));
 const YML=['name: Milon Bot','on:','  workflow_dispatch:','  schedule:',"    - cron: '0 */5 * * *'",'concurrency:','  group: milon-bot','  cancel-in-progress: true','jobs:','  run:','    runs-on: ubuntu-latest','    timeout-minutes: 350','    steps:','      - uses: actions/checkout@v4','      - uses: actions/setup-python@v5','        with:',"          python-version: '3.11'",'      - uses: actions/setup-node@v4','        with:',"          node-version: '20'",'      - name: Run bot','        env:','          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}','        run: |','          [ -f requirements.txt ] && pip install -r requirements.txt','          [ -f package.json ] && npm install','          if [ -f main.py ]; then python main.py','          elif [ -f bot.py ]; then python bot.py','          elif [ -f index.js ]; then node index.js','          else npm start; fi',''].join('\n');
 let S={},run=null,busy=0;try{S=JSON.parse(localStorage.m||'{}')}catch(e){}
@@ -61,6 +63,12 @@ function show(x){$('c').classList.toggle('hid',x!='c');$('d').classList.toggle('
 async function connect(){S.t=$('tk').value.trim();const r=await gh('/user');
  if(!r.ok){$('er').textContent='Token ঠিক নেই, আবার চেষ্টা করো';return}
  const u=await r.json();S.u=u.login;S.av=u.avatar_url;sv();init()}
+function gl(){if(!GH.cid||!GH.worker){$('er').textContent='Connect GitHub এখনো চালু হয়নি (সেটআপ বাকি)। নিচে token দিয়ে ঢোকো।';return}location.href='https://github.com/login/oauth/authorize?client_id='+GH.cid+'&scope=repo%20workflow'}
+async function cb(){const c=new URLSearchParams(location.search).get('code');if(!c)return;
+ history.replaceState({},'',location.pathname);
+ try{const r=await(await fetch(GH.worker,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c})})).json();
+ if(!r.access_token)throw Error(r.error_description||'token পাওয়া যায়নি');S.t=r.access_token;
+ const u=await(await gh('/user')).json();S.u=u.login;S.av=u.avatar_url;sv()}catch(e){$('er').textContent='Login হয়নি: '+e.message}}
 function logout(){S={};sv();show('c')}
 async function init(){if(!S.t)return show('c');show('d');$('un').textContent='@'+S.u;$('ai').src=S.av;
  const r=await(await gh('/user/repos?per_page=100&sort=updated')).json();
@@ -90,6 +98,6 @@ async function tick(){if(!S.t||!S.repo||busy)return;
  }catch(e){log('Error: '+e.message)}}
 $('th').onclick=()=>{const l=document.documentElement.dataset.t!='light';document.documentElement.dataset.t=l?'light':'';$('th').textContent=l?'☀️':'🌙'};
 fetch('notice.json').then(r=>r.json()).then(n=>{const a=[].concat(n.notices||n);if(a.length){$('nt').style.display='block';$('nt').textContent=a[0].text||a[0]}}).catch(()=>{});
-init();setInterval(tick,10000);
+cb().then(init);setInterval(tick,10000);
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
