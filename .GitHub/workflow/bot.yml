@@ -1,0 +1,20 @@
+name: Bot
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */5 * * *'   # প্রতি ৫ ঘণ্টায় নিজে রিস্টার্ট (৬ ঘণ্টার লিমিটের আগে)
+concurrency:
+  group: bot
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -r requirements.txt
+      - run: python main.py
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
