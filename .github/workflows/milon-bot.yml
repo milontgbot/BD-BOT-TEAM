@@ -1,15 +1,17 @@
+# milon-v2
 name: Milon Bot
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 */5 * * *'
+permissions:
+  actions: write
+  contents: read
 concurrency:
   group: milon-bot
   cancel-in-progress: true
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,12 +21,24 @@ jobs:
         with:
           node-version: '20'
       - name: Run bot
+        id: bot
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          APPSTATE: ${{ secrets.APPSTATE }}
         run: |
           [ -f requirements.txt ] && pip install -r requirements.txt
           [ -f package.json ] && npm install
-          if [ -f main.py ]; then python main.py
-          elif [ -f bot.py ]; then python bot.py
-          elif [ -f index.js ]; then node index.js
-          else npm start; fi
+          if [ -f main.py ]; then C="python main.py"
+          elif [ -f bot.py ]; then C="python bot.py"
+          elif [ -f index.js ]; then C="node index.js"
+          else C="npm start"; fi
+          set +e
+          timeout 20400 $C
+          code=$?
+          if [ $code -eq 124 ]; then echo "handover=true" >> $GITHUB_OUTPUT; exit 0; fi
+          exit $code
+      - name: Handover
+        if: steps.bot.outputs.handover == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run milon-bot.yml --ref ${{ github.ref_name }}
