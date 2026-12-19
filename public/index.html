@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MILON HOSTING — Bot Panel</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+<body>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<!-- ============ AUTH ============ -->
+<section id="auth-screen" class="auth-wrap">
+  <div class="auth-card">
+    <div class="logo">☁️</div>
+    <h1>MILON <span>HOSTING</span></h1>
+    <p class="muted small">v2.0.0 • Bot Hosting Panel<br>সব অ্যাকাউন্ট admin approval-এর পর চালু হয়।</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="login">Login</button>
+      <button class="tab" data-tab="register">Register</button>
+      <button class="tab" data-tab="token">GitHub Token</button>
+    </div>
+
+    <form id="form-login" class="auth-form">
+      <label>Username<input id="login-username" autocomplete="username" required></label>
+      <label>Password<input id="login-password" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary big" type="submit">Login</button>
+    </form>
+
+    <form id="form-register" class="auth-form hidden">
+      <label>আপনার নাম<input id="reg-name" autocomplete="name" placeholder="MD"></label>
+      <label>Username<input id="reg-username" autocomplete="username" required placeholder="a-z, 0-9, _ . -"></label>
+      <label>Password (কমপক্ষে 8 character)<input id="reg-password" type="password" autocomplete="new-password" required minlength="8"></label>
+      <button class="btn primary big" type="submit">Request পাঠান</button>
+      <p class="muted small">Register করলেই ঢুকতে পারবেন না — admin approve করলে login চালু হবে।</p>
+    </form>
+
+    <form id="form-token" class="auth-form hidden">
+      <label>GitHub Personal Access Token
+        <span class="password-row">
+          <input id="gh-token" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
+          <button type="button" id="toggle-token" class="btn ghost small-btn" aria-label="Show token">👁</button>
+        </span>
+      </label>
+      <p class="muted small">Token তৈরি করার সময় <code>repo</code> ও <code>workflow</code> permission দিন। Token browser-এ save থাকে না — server-এ encrypted থাকে। প্রথমবার হলে admin approval লাগবে।</p>
+      <button class="btn primary big" type="submit">🐙 GitHub Token দিয়ে Login</button>
+    </form>
+
+    <div class="divider"><span>অথবা</span></div>
+    <a id="oauth-btn" class="btn dark big" href="/auth/github">🐙 GitHub দিয়ে Login (OAuth)</a>
+    <p id="oauth-note" class="muted small hidden">OAuth চালু করতে admin-কে <code>.env</code>-তে <code>GITHUB_CLIENT_ID</code> ও <code>GITHUB_CLIENT_SECRET</code> বসাতে হবে (README দেখুন)। ততক্ষণ Token login ব্যবহার করুন।</p>
+    <p id="auth-message" class="auth-message hidden"></p>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="dashboard-screen" class="dashboard hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="brand"><div class="brand-icon">🖥️</div><div><strong>MILON</strong><br><span>HOSTING</span></div></div>
+    <nav>
+      <button class="nav-item active" data-view="overview">🏠 Dashboard</button>
+      <button class="nav-item" data-view="bots">🤖 My Bots</button>
+      <button class="nav-item" data-view="create">➕ Create Bot</button>
+      <button class="nav-item" data-view="repos">🐙 My Repositories</button>
+      <button class="nav-item hidden" id="nav-admin" data-view="admin">👑 Admin Panel <span id="pending-badge" class="badge hidden">0</span></button>
+      <button class="nav-item" data-view="settings">⚙️ Settings</button>
+    </nav>
+    <div class="profile-card">
+      <img id="profile-avatar" alt="" class="avatar hidden">
+      <div><strong id="profile-name">—</strong><br><span id="profile-sub" class="muted small">—</span></div>
+    </div>
+    <button id="logout-btn" class="btn danger-outline big">↩ Logout</button>
+  </aside>
+  <div id="sidebar-overlay" class="overlay hidden"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menu-btn" class="btn ghost">☰</button>
+      <div class="online"><span class="dot"></span> Online</div>
+      <span id="topbar-user" class="muted small"></span>
+    </header>
+
+    <!-- Overview -->
+    <div id="view-overview" class="view">
+      <h2>👋 Welcome, <span id="welcome-name" class="accent">—</span></h2>
+      <p class="muted">আপনার bot hosting panel ready। Bot তৈরি করুন, start করুন, live logs দেখুন।</p>
+      <div class="stats">
+        <div class="stat purple"><span>🤖</span><div><small>Total Bots</small><strong id="stat-bots">0</strong></div></div>
+        <div class="stat green"><span>✅</span><div><small>Running</small><strong id="stat-running">0</strong></div></div>
+        <div class="stat blue"><span>🐙</span><div><small>GitHub</small><strong id="stat-github">—</strong></div></div>
+        <div class="stat orange"><span>👑</span><div><small>Role</small><strong id="stat-role">—</strong></div></div>
+      </div>
+      <div class="card">
+        <h3>কীভাবে bot চালাবেন?</h3>
+        <ol class="steps">
+          <li><strong>Telegram bot:</strong> Create Bot → Telegram → BotFather-এর token দিন → Start। Repo না দিলে built-in echo bot চলবে; repo দিলে আপনার code চলবে, token env-তে যাবে।</li>
+          <li><strong>Cookie/AppState bot:</strong> Create Bot → Cookie → repo URL + appstate/cookie paste করুন → Start। Cookie <code>appstate.json</code> হিসেবে bot folder-এ বসবে।</li>
+          <li><strong>GitHub repo bot:</strong> repo select করুন বা URL লিখুন → Start। <code>package.json</code> থাকলে npm, <code>requirements.txt</code> থাকলে Python venv auto-install হবে।</li>
+        </ol>
+        <button class="btn primary" data-goto="create">➕ নতুন Bot তৈরি করুন</button>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>আমার Bots</h3><button class="btn ghost small-btn" id="refresh-bots">🔄 Refresh</button></div>
+        <div id="overview-bots" class="bot-list"></div>
+      </div>
+    </div>
+
+    <!-- Bots -->
+    <div id="view-bots" class="view hidden">
+      <div class="card-head"><h2>🤖 My Bots</h2><button class="btn primary" data-goto="create">➕ Create Bot</button></div>
+      <div id="bots-list" class="bot-list"></div>
+    </div>
+
+    <!-- Create / Edit -->
+    <div id="view-create" class="view hidden">
+      <h2 id="create-title">➕ Create Bot</h2>
+      <form id="bot-form" class="card form-grid">
+        <label>Bot Type
+          <select id="bot-type">
+            <option value="repo">🐙 GitHub Repo Bot</option>
+            <option value="telegram">✈️ Telegram Bot (token দিয়ে সরাসরি)</option>
+            <option value="cookie">🍪 Cookie / AppState Bot</option>
+          </select>
+        </label>
+        <label>Bot Name<input id="bot-name" required minlength="2" maxlength="60" placeholder="My Bot"></label>
+        <label class="wide">Repo URL <span id="repo-required" class="muted small">(owner/repo অথবা পুরো URL)</span>
+          <input id="bot-repo" list="repo-datalist" placeholder="username/my-bot">
+          <datalist id="repo-datalist"></datalist>
+        </label>
+        <label>Branch<input id="bot-branch" value="main"></label>
+        <label>Start Command <span class="muted small">(খালি রাখলে auto-detect)</span>
+          <input id="bot-start" placeholder="npm start / node index.js / python3 main.py">
+        </label>
+        <label class="wide" id="telegram-field">Telegram Bot Token <span class="muted small">(BotFather থেকে)</span>
+          <input id="bot-telegram" type="password" autocomplete="off" placeholder="123456789:AAxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+        </label>
+        <label class="wide" id="cookie-field">Cookie / AppState <span class="muted small">(JSON paste করুন)</span>
+          <textarea id="bot-cookie" rows="5" placeholder='[{"key":"c_user","value":"..."}, ...]'></textarea>
+        </label>
+        <label class="wide">Private repo হলে GitHub Token <span class="muted small">(optional — GitHub connected থাকলে লাগবে না)</span>
+          <input id="bot-github-token" type="password" autocomplete="off" placeholder="ghp_...">
+        </label>
+        <label class="wide">Environment Variables <span class="muted small">(প্রতি লাইনে KEY=VALUE, optional)</span>
+          <textarea id="bot-env" rows="3" placeholder="PREFIX=!&#10;ADMIN_ID=123456"></textarea>
+        </label>
+        <label class="check"><input type="checkbox" id="bot-autorestart" checked> Crash করলে auto-restart (সর্বোচ্চ 5 বার)</label>
+        <label class="check"><input type="checkbox" id="bot-update" checked> Start-এর সময় latest code pull</label>
+        <label class="check" id="start-now-wrap"><input type="checkbox" id="bot-start-now" checked> তৈরি করেই start করুন</label>
+        <p class="muted small wide" id="secret-note">🔒 Token/cookie server-এ encrypted থাকে, browser-এ ফেরত আসে না। Edit-এর সময় secret field খালি রাখলে আগেরটাই থাকবে।</p>
+        <div class="wide row">
+          <button class="btn primary big" type="submit" id="bot-submit">🚀 Bot তৈরি করুন</button>
+          <button class="btn ghost big hidden" type="button" id="bot-cancel-edit">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Repos -->
+    <div id="view-repos" class="view hidden">
+      <div class="card-head"><h2>🐙 My Repositories</h2><button class="btn primary" id="load-repos">🔄 Load Repos</button></div>
+      <p class="muted" id="repos-hint">GitHub connected থাকলে আপনার repo list এখানে আসবে। “Use” চাপলে Create Bot form-এ বসে যাবে।</p>
+      <input id="repo-search" class="search" placeholder="🔍 Repo খুঁজুন...">
+      <div id="repos-list" class="repo-list"></div>
+    </div>
+
+    <!-- Admin -->
+    <div id="view-admin" class="view hidden">
+      <h2>👑 Admin Panel</h2>
+      <div class="stats" id="admin-stats"></div>
+      <div class="card">
+        <div class="card-head"><h3>👥 User Requests ও অ্যাকাউন্ট</h3><button class="btn ghost small-btn" id="refresh-admin">🔄 Refresh</button></div>
+        <p class="muted small">নতুন request <strong>Approve</strong> করলেই সেই user login করে bot চালাতে পারবে। <strong>Reject/Disable</strong> করলে তার session বন্ধ ও চলমান bot stop হয়ে যাবে।</p>
+        <div id="admin-users"></div>
+      </div>
+      <div class="card">
+        <h3>🤖 সব User-এর Bots</h3>
+        <div id="admin-bots" class="bot-list"></div>
+      </div>
+      <div class="card">
+        <h3>🧾 Recent Activity</h3>
+        <div id="admin-audit" class="audit"></div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="view-settings" class="view hidden">
+      <h2>⚙️ Settings</h2>
+      <div class="card">
+        <h3>অ্যাকাউন্ট</h3>
+        <p id="settings-account" class="muted"></p>
+      </div>
+      <form id="connect-github-form" class="card">
+        <h3>🐙 GitHub Connect (Token)</h3>
+        <p class="muted small">Connect করলে আপনার repo list দেখতে ও private repo clone করতে পারবেন। Token encrypted থাকে।</p>
+        <label>GitHub Token<input id="connect-token" type="password" autocomplete="off" placeholder="ghp_..."></label>
+        <button class="btn primary" type="submit">Connect করুন</button>
+      </form>
+      <form id="change-password-form" class="card">
+        <h3>🔑 Password Change / Set</h3>
+        <label id="current-password-wrap">Current Password<input id="current-password" type="password" autocomplete="current-password"></label>
+        <label>New Password<input id="new-password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button class="btn primary" type="submit">Password বদলান</button>
+      </form>
+    </div>
+  </main>
+</section>
+
+<!-- Logs modal -->
+<div id="logs-modal" class="modal hidden" role="dialog" aria-label="Bot logs">
+  <div class="modal-card">
+    <div class="card-head">
+      <h3 id="logs-title">Logs</h3>
+      <div class="row">
+        <button class="btn ghost small-btn" id="logs-refresh">🔄</button>
+        <button class="btn ghost small-btn" id="logs-close">✕ Close</button>
+      </div>
+    </div>
+    <p class="muted small" id="logs-status"></p>
+    <pre id="logs-body" class="logs"></pre>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

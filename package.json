@@ -1,0 +1,1 @@
+{"description":"MILON HOSTING — admin-approved bot hosting panel (GitHub repo, cookie/appstate and Telegram bots)","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"milon-hosting","scripts":{"check":"node --check server.js && node --check public/app.js","start":"node server.js","test":"node scripts/smoke-test.js"},"version":"2.0.0"}

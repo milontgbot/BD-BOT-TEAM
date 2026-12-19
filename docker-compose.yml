@@ -1,0 +1,11 @@
+services:
+  milon-hosting:
+    build: .
+    container_name: milon-hosting
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data

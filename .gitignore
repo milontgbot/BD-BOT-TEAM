@@ -1,0 +1,5 @@
+.env
+data/
+node_modules/
+*.log
+INITIAL_ADMIN_PASSWORD.txt
