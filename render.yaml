@@ -1,0 +1,18 @@
+# Render Blueprint — test করার জন্য। Free plan-এ disk থাকে না,
+# তাই restart হলে data/ মুছে যাবে। আসল ব্যবহারে Railway/VPS নিন।
+services:
+  - type: web
+    name: milon-hosting
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: DATA_DIR
+        value: /app/data
