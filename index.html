@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Milon Hosting</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#07000a"><style>
+:root{--rd:#ff3355;--rd2:#ff0f3c;--pk:#ff4dd2;--ok:#22e34f;--bl:#1d6bff;--tx:#ffe9ec;--mu:#d79aa4;--cd:rgba(30,2,10,.82);--bd:rgba(255,70,95,.45)}
+*{box-sizing:border-box}html{background:radial-gradient(ellipse at 50% 0,#2a0010 0,#07000a 70%) fixed #07000a}
+body{margin:0 auto;max-width:520px;min-height:100vh;color:var(--tx);font:14px ui-monospace,Menlo,Consolas,'Courier New',monospace;padding:16px 14px 24px;position:relative}
+#mx{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}body>*:not(#mx){position:relative;z-index:1}
+.hid{display:none!important}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 0 18px rgba(255,40,70,.18)}
+.hero{text-align:center}
+.ring{position:relative;width:130px;height:130px;margin:6px auto 10px;display:grid;place-items:center}
+.ring:before{content:"";position:absolute;inset:0;border:2px dashed var(--rd);border-radius:50%;animation:sp 18s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+h1{font-size:25px;margin:6px 0 12px;font-weight:800;background:linear-gradient(90deg,#ff3355,#ff4dd2);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(255,50,90,.6))}
+h1:after{content:"";display:inline-block;width:10px;height:24px;background:var(--rd);margin-left:4px;vertical-align:-3px;animation:bk 1s steps(1) infinite}
+@keyframes bk{50%{opacity:0}}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.tb{background:rgba(30,2,10,.8);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:11px 20px;font:inherit;cursor:pointer}
+.tb.on{background:linear-gradient(#ff3355,#c4002b);border-color:var(--rd);box-shadow:0 0 12px var(--rd)}
+.sub{color:var(--tx);margin:8px 0}.sub2{color:var(--rd)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stats>div{background:var(--cd);border:1px solid var(--bd);border-top:4px solid var(--rd);border-radius:18px;padding:14px 6px;text-align:center}
+.stats>div:nth-child(2){border-top-color:var(--pk)}.stats>div:nth-child(3){border-top-color:var(--ok)}
+.stats b{display:block;font-size:24px;color:var(--pk)}.stats small{color:var(--mu);font-size:12px}
+.wt{color:var(--pk);font-weight:800;margin:0 0 10px}.wi{margin:10px 0;line-height:1.55}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:800;font-size:15px;color:#fff;cursor:pointer;text-decoration:none}
+.rb{background:linear-gradient(90deg,#ff3355,#c4002b);box-shadow:0 0 14px rgba(255,40,70,.5)}
+.gb{background:linear-gradient(#2cf05a,#0a9a2a);box-shadow:0 0 14px rgba(34,227,79,.5)}
+.rr{background:linear-gradient(#ff2a2a,#a00000)}.bb{background:linear-gradient(#2d7bff,#0b45c4)}
+.pill{display:block;text-align:center;border-radius:30px;padding:14px;margin:14px 0 10px;background:linear-gradient(90deg,#ff4d6d,#d4002f);color:#fff;text-decoration:none;font-weight:700}
+.row{display:flex;gap:8px}.inp{flex:1;min-width:0;padding:15px;border-radius:14px;border:1px solid var(--bd);background:rgba(10,0,6,.9);color:var(--tx);font:inherit}
+.eye{width:56px;border-radius:14px;border:1px solid var(--bd);background:rgba(10,0,6,.9);color:#fff;font-size:18px}
+.er{color:#ff7a8e;min-height:1em;margin:8px 0 0}
+select{width:100%;margin-top:10px;padding:13px;border-radius:12px;background:#0a0006;color:var(--tx);border:1px solid var(--rd);font:inherit}
+.pf{display:flex;gap:12px;align-items:center}.u{width:52px;height:52px;border-radius:50%;border:2px solid var(--rd)}
+.okt{color:var(--ok);font-weight:700}
+.bot{display:flex;gap:14px;align-items:center}
+.av{width:76px;height:76px;border-radius:50%;border:4px solid var(--rd);display:grid;place-items:center;font-size:36px;flex:none;background:#000}
+.av.on{border-color:var(--ok);box-shadow:0 0 16px var(--ok)}
+.on-t{color:var(--ok)}.off-t{color:#ff6b80}
+.acts{display:flex;gap:8px;margin-top:12px}.acts .btn{padding:13px 4px;font-size:14px}
+pre{background:#030005;color:#47ff6a;border:1px solid var(--bd);border-radius:14px;padding:12px;min-height:90px;max-height:230px;overflow:auto;font-size:12px;margin:12px 0 0;white-space:pre-wrap}
+.nt{margin:0 0 12px;padding:10px;border-radius:12px;background:linear-gradient(90deg,#ff3355,#c4002b);color:#fff;display:none}
+.ft{text-align:center;color:var(--mu);font-size:12px}.ft b{color:var(--rd)}
+</style></head><body>
+<canvas id="mx"></canvas>
+<div class="cd hero" style="margin-bottom:12px"><div class="ring"><svg viewBox="0 0 64 64" width="66" height="66" fill="none" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="36" rx="5"/><path d="M26 54h12M32 44v10M16 18l8 6-8 6M28 32h10"/></svg></div>
+<h1>&gt; MILON HOSTING</h1>
+<div class="tabs"><button class="tb" id="le" onclick="setL('en')">EN</button><button class="tb" id="lb" onclick="setL('bn')">বাং</button><button class="tb" onclick="$('ab').classList.toggle('hid')" data-i="about"></button></div>
+<div class="sub" data-i="sub"></div><div class="sub2">⚡ MILON BOSS ⚡</div></div>
+<div class="nt" id="nt"></div>
+<div class="cd hid" id="ab"><p class="wt" data-i="at"></p><p class="wi" data-i="a1"></p><p class="wi" data-i="a2"></p><p class="wi" data-i="a3"></p><p class="wi" data-i="a4"></p></div>
+<div class="stats"><div><b id="s2">—</b><small data-i="st1"></small></div><div><b id="s4">—</b><small data-i="st2"></small></div><div><b id="s3">—</b><small data-i="st3"></small></div></div>
+
+<div id="c" class="hid">
+<div class="cd"><p class="wt" data-i="wt"></p><p class="wi" data-i="w1"></p><p class="wi" data-i="w2"></p><p class="wi" data-i="w3"></p></div>
+<div class="cd"><div class="btn rb" style="cursor:default" data-i="ut"></div>
+<p style="color:var(--pk);margin:14px 0 8px">$ GitHub token</p>
+<div class="row"><input class="inp" id="tk" type="password" data-p="ph"><button class="eye" onclick="tk.type=tk.type=='password'?'text':'password'">👁</button></div>
+<a class="pill" target="_blank" href="https://github.com/settings/tokens/new?scopes=repo,workflow&description=Milon+Hosting" data-i="ct"></a>
+<button class="btn rb" onclick="connect()" data-i="cn"></button><p class="er" id="er"></p></div></div>
+
+<div id="d" class="hid">
+<div class="cd pf"><img id="ai" class="u" alt=""><div><b id="un" style="font-size:17px"></b><div class="okt" data-i="gc"></div></div><button class="tb" style="margin-left:auto" onclick="logout()" data-i="lo"></button></div>
+<div class="cd">📁 <b data-i="pr"></b><select id="rs" onchange="run=null;S.repo=this.value;sv();tick()"></select></div>
+<div class="cd"><div class="bot"><div class="av" id="av">🤖</div>
+<div><h2 style="margin:0">Milon Bot</h2><div id="rp" style="color:var(--mu)"></div>
+<div>● <span data-i="status"></span>: <b id="sx" class="off-t">—</b></div><div>🕒 <span data-i="uptime"></span>: <span id="up">—</span></div></div></div>
+<div class="acts"><button class="btn gb" onclick="act('start')">▶ RUN</button><button class="btn rr" onclick="act('stop')">■ STOP</button><button class="btn bb" onclick="act('restart')">⟳ RESTART</button></div>
+<pre id="lg"></pre></div></div>
+<div class="ft">⭐ Powered by <b>Milon Hosting</b> ⭐</div>
+<script>
+const $=i=>document.getElementById(i),WF='milon-bot.yml',sleep=t=>new Promise(r=>setTimeout(r,t));
+const YML=['# milon-v2','name: Milon Bot','on:','  workflow_dispatch:','permissions:','  actions: write','  contents: read','concurrency:','  group: milon-bot','  cancel-in-progress: true','jobs:','  run:','    runs-on: ubuntu-latest','    timeout-minutes: 355','    steps:','      - uses: actions/checkout@v4','      - uses: actions/setup-python@v5','        with:',"          python-version: '3.11'",'      - uses: actions/setup-node@v4','        with:',"          node-version: '20'",'      - name: Run bot','        id: bot','        env:','          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}','          APPSTATE: ${{ secrets.APPSTATE }}','        run: |','          [ -f requirements.txt ] && pip install -r requirements.txt','          [ -f package.json ] && npm install','          if [ -f main.py ]; then C="python main.py"','          elif [ -f bot.py ]; then C="python bot.py"','          elif [ -f index.js ]; then C="node index.js"','          else C="npm start"; fi','          set +e','          timeout 20400 $C','          code=$?','          if [ $code -eq 124 ]; then echo "handover=true" >> $GITHUB_OUTPUT; exit 0; fi','          exit $code','      - name: Handover',"        if: steps.bot.outputs.handover == 'true'",'        env:','          GH_TOKEN: ${{ github.token }}','        run: gh workflow run milon-bot.yml --ref ${{ github.ref_name }}',''].join('\n');
+let S={},run=null,busy=0;try{S=JSON.parse(localStorage.m||'{}')}catch(e){}
+if(!S.v2){S.repo='';S.v2=1}
+let L=S.l||'bn';const sv=()=>{try{localStorage.m=JSON.stringify(S)}catch(e){}};
+const D={en:{about:'About',sub:'$ run bots free, 24/7_',st1:'Repos',st2:'Total runs',st3:'Running now',wt:'// What is this?',w1:'🚀 Run your bot free on your own GitHub',w2:'🔐 Your token stays only in your browser',w3:'♻️ Auto restart every 5h, uptime is kept',ut:'🔑 Use a token',ph:'Paste token (ghp_… or github_pat_…)',ct:'🔑 Create token ↗ (repo + workflow)',cn:'🔗 Connect GitHub ›',bad:'Invalid token, try again',gc:'GitHub Connected ✓',lo:'⇄ Logout',pr:'Select repo',status:'Status',uptime:'Uptime',run:'Running',stp:'Stopped',nolog:'Logs will show here after RUN...',at:'// About Milon Hosting',a1:'☁️ Milon Hosting runs your bot for free using GitHub Actions. No server needed.',a2:'1) Create a token  2) Connect  3) Select your repo  4) Press RUN.',a3:'⚙️ On RUN the site adds a workflow file to your repo and starts it in a few seconds.',a4:'📌 Your repo needs main.py (or bot.py / index.js) and a BOT_TOKEN secret. One run lasts ~6h, then it auto restarts.',mk:'⚙️ Creating workflow file...',mkf:'Could not create workflow',st:'⏹ Stopping...',go:'🚀 Starting...',ok:'✅ Started, wait a few seconds...',nr:'Run failed, press again',pick:'— Select repo —',pickf:'⚠️ Select a repo first',fail:'Failed',hint:'⚠️ Run failed. Check the bot repo has main.py (or bot.py / index.js), requirements.txt and the BOT_TOKEN secret.',stopped:'⏹ Stopped'},
+bn:{about:'About',sub:'$ বট চালাও ফ্রিতে, ২৪/৭_',st1:'রিপো',st2:'মোট রান',st3:'এখন চালু',wt:'// এটা কী?',w1:'🚀 নিজের GitHub-এই ফ্রিতে বট চালাও',w2:'🔐 তোমার token শুধু তোমার ব্রাউজারেই থাকে',w3:'♻️ প্রতি ৫ ঘণ্টায় অটো রিস্টার্ট, আপটাইম বজায় থাকে',ut:'🔑 Token ব্যবহার করো',ph:'token বসাও (ghp_… বা github_pat_…)',ct:'🔑 Token বানাও ↗ (repo + workflow)',cn:'🔗 GitHub কানেক্ট করো ›',bad:'Token ঠিক নেই, আবার চেষ্টা করো',gc:'GitHub কানেক্টেড ✓',lo:'⇄ Logout',pr:'Repo সিলেক্ট করো',status:'স্ট্যাটাস',uptime:'আপটাইম',run:'চলছে',stp:'বন্ধ',nolog:'RUN দিলে লগ এখানে দেখাবে...',at:'// Milon Hosting সম্পর্কে',a1:'☁️ Milon Hosting GitHub Actions দিয়ে তোমার বট ফ্রিতে চালায়। আলাদা সার্ভার লাগে না।',a2:'১) Token বানাও  ২) কানেক্ট করো  ৩) repo সিলেক্ট করো  ৪) RUN চাপো।',a3:'⚙️ RUN চাপলে সাইট নিজেই repo-তে workflow ফাইল বানিয়ে কয়েক সেকেন্ডে চালু করে।',a4:'📌 repo-তে main.py (বা bot.py / index.js) আর BOT_TOKEN secret থাকতে হবে। একটা রান প্রায় ৬ ঘণ্টা চলে, তারপর নিজে রিস্টার্ট হয়।',mk:'⚙️ Workflow ফাইল বানাচ্ছি...',mkf:'Workflow বানানো যায়নি',st:'⏹ বন্ধ করছি...',go:'🚀 চালু করছি...',ok:'✅ চালু হচ্ছে, কয়েক সেকেন্ড অপেক্ষা করো...',nr:'Run হয়নি, আবার চাপো',pick:'— Repo সিলেক্ট করো —',pickf:'⚠️ আগে একটা repo সিলেক্ট করো',fail:'ফেইল',hint:'⚠️ রান ফেইল করেছে। বটের repo-তে main.py (বা bot.py / index.js), requirements.txt আর BOT_TOKEN secret আছে কি না দেখো।',stopped:'⏹ বন্ধ হয়েছে'}};
+const t=k=>D[L][k]||k,log=m=>$('lg').textContent=m;
+function ap(){document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
+ $('le').classList.toggle('on',L=='en');$('lb').classList.toggle('on',L=='bn');document.documentElement.lang=L;if(!run)log(t('nolog'));const o=$('rs').options;if(o[0]&&!o[0].value)o[0].textContent=t('pick')}
+function setL(x){L=S.l=x;sv();ap();tick(1)}
+const gh=(p,o={})=>fetch('https://api.github.com'+p,{...o,headers:{Authorization:'Bearer '+S.t,Accept:'application/vnd.github+json'}});
+const A=p=>`/repos/${S.repo}/actions/${p}`;
+function show(x){$('c').classList.toggle('hid',x!='c');$('d').classList.toggle('hid',x!='d')}
+async function connect(){S.t=$('tk').value.trim();const r=await gh('/user');
+ if(!r.ok){$('er').textContent=t('bad');return}
+ const u=await r.json();S.u=u.login;S.av=u.avatar_url;sv();init()}
+function logout(){S={l:L};sv();show('c')}
+async function init(){if(!S.t)return show('c');show('d');$('un').textContent='@'+S.u;$('ai').src=S.av;
+ const r=await(await gh('/user/repos?per_page=100&sort=updated')).json();
+ if(!Array.isArray(r))return logout();
+ $('rs').innerHTML='<option value="">'+t('pick')+'</option>'+r.map(x=>`<option value="${x.full_name}" data-b="${x.default_branch}">${x.full_name}</option>`).join('');
+ if(S.repo)$('rs').value=S.repo;S.repo=$('rs').value;$('s2').textContent=r.length;tick()}
+async function ensure(){const p=`/repos/${S.repo}/contents/.github/workflows/${WF}`;let sha;
+ const x=await gh(p);if(x.ok){const j=await x.json();if(atob(j.content.replace(/\n/g,'')).includes('# milon-v2'))return;sha=j.sha}
+ log(t('mk'));
+ const r=await gh(p,{method:'PUT',body:JSON.stringify({message:'Update Milon Hosting workflow',content:btoa(YML),sha})});
+ if(!r.ok)throw Error(t('mkf')+' ('+r.status+')')}
+async function disp(){const b=$('rs').selectedOptions[0].dataset.b;
+ for(let i=0;i<6;i++){const x=await gh(A(`workflows/${WF}/dispatches`),{method:'POST',body:JSON.stringify({ref:b})});if(x.ok)return;await sleep(3000)}
+ throw Error(t('nr'))}
+async function act(a){if(!S.repo){log(t('pickf'));return}
+busy=1;try{
+ if(a=='stop')try{await ensure()}catch(e){}
+ if(a!='start'&&run&&run.status!='completed'){log(t('st'));await gh(A(`runs/${run.id}/cancel`),{method:'POST'});await stopWait();log(t('stopped'))}
+ if(a!='stop'){if(a=='restart')await sleep(4000);await ensure();log(t('go'));await disp();log(t('ok'))}
+ }catch(e){log('❌ '+e.message)}busy=0;setTimeout(tick,4000)}
+const dur=ms=>{const m=Math.floor(ms/6e4);return Math.floor(m/60)+'h '+m%60+'m'};
+async function stopWait(){for(let i=0;i<10;i++){await sleep(3000);const d=await(await gh(A(`workflows/${WF}/runs?per_page=1`))).json();const r=(d.workflow_runs||[])[0];if(!r||r.status=='completed')return;if(i==3)await gh(A(`runs/${r.id}/force-cancel`),{method:'POST'})}}
+async function tick(f){if(!S.t||busy)return;
+ if(!S.repo){run=null;$('sx').textContent='—';$('sx').className='off-t';$('av').className='av';$('s3').textContent=0;$('s4').textContent='—';$('rp').textContent='';$('up').textContent='—';return}
+ try{const d=await(await gh(A(`workflows/${WF}/runs?per_page=5`))).json();
+ run=(d.workflow_runs||[])[0];$('s4').textContent=d.total_count||0;$('rp').textContent=S.repo;
+ const on=run&&run.status!='completed';$('sx').textContent=on?t('run'):(run&&run.conclusion=='failure'?t('fail'):t('stp'));$('sx').className=on?'on-t':'off-t';
+ $('av').className='av'+(on?' on':'');$('s3').textContent=on?1:0;
+ $('up').textContent=on?dur(Date.now()-new Date(run.run_started_at)):'—';
+ if(run){const j=await(await gh(A(`runs/${run.id}/jobs`))).json();
+  log(`#${run.run_number} · ${run.event} · ${run.status}${run.conclusion?'/'+run.conclusion:''}\n`+((j.jobs||[]).flatMap(x=>x.steps.map(s=>`[${(s.started_at||'').slice(11,19)}] ${s.conclusion||s.status}  ${s.name}`)).join('\n')||'No logs')+(run.conclusion=='failure'?'\n\n'+t('hint'):''))}
+ }catch(e){log('Error: '+e.message)}}
+fetch('notice.json').then(r=>r.json()).then(n=>{const a=[].concat(n.notices||n);if(a.length){$('nt').style.display='block';$('nt').textContent=a[0].text||a[0]}}).catch(()=>{});
+const cv=$('mx'),cx=cv.getContext('2d');let cl=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight;cl=Array(Math.ceil(cv.width/16)).fill(0)}rs();addEventListener('resize',rs);
+setInterval(()=>{cx.fillStyle='rgba(7,0,10,.1)';cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,60,90,.75)';cx.font='14px monospace';
+ cl.forEach((y,i)=>{cx.fillText('01{}<>/;ABCDEFアイウエオ'[Math.floor(Math.random()*24)],i*16,y*16);cl[i]=y*16>cv.height&&Math.random()>.975?0:y+1})},70);
+ap();init();setInterval(tick,10000);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
